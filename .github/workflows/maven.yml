@@ -8,13 +8,20 @@ on:
     inputs:
       browser:
         description: 'Browser to run tests on'
-        required: true
         default: 'chrome'
         type: choice
         options:
           - chrome
           - firefox
           - safari
+      testSuite:
+          description: 'choose which test suite you want to run'
+          required: true
+          default: 'regression'
+          type: choice
+          options:
+            - regression
+            - smoke
 jobs:
   test:
       runs-on: ubuntu-latest
@@ -35,7 +42,4 @@ jobs:
         run: mvn test-compile
 
       - name: Run Smoke Tests
-        run: mvn -Psmoke test -Dbrowser=${{ github.event.inputs.browser || 'chrome' }}
-
-      - name: Run tests
-        run: mvn test -Dbrowser=${{ github.event.inputs.browser || 'chrome' }}
+        run: mvn -P${{ github.event.inputs.testSuite || 'regression' }} test -Dbrowser=${{ github.event.inputs.browser || 'chrome' }}

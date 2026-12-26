@@ -109,6 +109,14 @@
                 <groups>smoke</groups>
             </properties>
         </profile>
+        
+        <profile>
+            <id>regression</id>
+            <properties>
+                <!-- empty = no filter, so all tests run -->
+                <groups></groups>
+            </properties>
+        </profile>
     </profiles>  
 
 </project>
