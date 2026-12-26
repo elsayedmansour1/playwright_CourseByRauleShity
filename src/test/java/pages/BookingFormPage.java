@@ -13,6 +13,8 @@ public class BookingFormPage {
     private static final String phoneLocator = "#phone";
     private static final String confirmBookingLocator = "Confirm Booking";
     private static final String bookingConfirmedLocator = "Booking Confirmed! 🎉";
+    private static final String bookingRefLocator = ".booking-ref";
+    private static final String viewMyBookingsLocator = "View My Bookings";
 
     public BookingFormPage(Page page){
         this.page = page;
@@ -28,5 +30,17 @@ public class BookingFormPage {
 
         //assert on the booking done correctly
         assertThat(page.getByText(bookingConfirmedLocator)).isVisible();
+    }
+
+    //the reference shown on the confirmation, after enterBookingInfo
+    public String getBookingRef(){
+        return page.locator(bookingRefLocator).innerText().trim();
+    }
+
+    public MyBookingsPage goToMyBookings(){
+        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(viewMyBookingsLocator)).click();
+
+        MyBookingsPage myBookingsPage = new MyBookingsPage(page);
+        return myBookingsPage;
     }
 }

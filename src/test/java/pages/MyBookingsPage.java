@@ -10,7 +10,6 @@ public class MyBookingsPage {
     Page page;
 
     private static final String bookingCardsLocator = "booking-card";
-    private static final String bookingRefLocator = ".booking-ref";
     private static final String viewDetailsLocator = "View Details";
     private static final String bookingCancelledLocator = "Booking cancelled successfully";
     private static final String noBookingsLocator = "No bookings yet";
@@ -19,18 +18,8 @@ public class MyBookingsPage {
         this.page = page;
     }
 
-    public Locator waitforBookingsToLoad(){
-        Locator allBookingsLocators = page.getByTestId(bookingCardsLocator);
-        assertThat(allBookingsLocators.first()).isVisible();
-        return allBookingsLocators;
-    }
-
     public Locator findBookingCard(String bookingRef){
         return page.getByTestId(bookingCardsLocator).filter(new Locator.FilterOptions().setHasText(bookingRef));
-    }
-
-    public String getFirstBookingRef(){
-        return waitforBookingsToLoad().first().locator(bookingRefLocator).innerText();
     }
 
     public BookingDetailsPage viewBookingDetails(String bookingRef){
