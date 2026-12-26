@@ -19,12 +19,12 @@ jobs:
       
       - name: Ensure browsers are installed
         run: mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps"
-      
-      - name: Run tests
-        run: mvn test
 
       - name: Compile tests
         run: mvn test-compile
 
       - name: Run Smoke Tests
         run: mvn -Psmoke test
+
+      - name: Run tests
+        run: mvn test
