@@ -35,7 +35,7 @@ jobs:
         run: mvn test-compile
 
       - name: Run Smoke Tests
-        run: mvn -Psmoke test
+        run: mvn -Psmoke test -Dbrowser=${{github.event.inputs.browser}}
 
       - name: Run tests
-        run: mvn test
+        run: mvn test -Dbrowser=${{github.event.inputs.browser}}
