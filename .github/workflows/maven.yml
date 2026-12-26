@@ -23,4 +23,4 @@ jobs:
         run: mvn test-compile
 
       - name: Run Smoke Tests
-        run: mvn -Psomke test
+        run: mvn -Psmoke test
