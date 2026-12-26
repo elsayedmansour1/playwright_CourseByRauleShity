@@ -41,5 +41,5 @@ jobs:
       - name: Compile tests
         run: mvn test-compile
 
-      - name: Run Smoke Tests
+      - name: Run ${{ github.event.inputs.testSuite || 'regression' }} Tests
         run: mvn -P${{ github.event.inputs.testSuite || 'regression' }} test -Dbrowser=${{ github.event.inputs.browser || 'chrome' }}
