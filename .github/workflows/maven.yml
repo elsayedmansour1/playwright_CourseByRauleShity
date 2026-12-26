@@ -3,7 +3,18 @@ name: Java Maven build
 on:
   push:
   pull_request:
-
+  
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Browser to run tests on'
+        required: true
+        default: 'chrome'
+        type: choice
+        options:
+          - chrome
+          - firefox
+          - safari
 jobs:
   test:
       runs-on: ubuntu-latest
